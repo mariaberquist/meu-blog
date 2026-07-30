@@ -1,46 +1,108 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog</title>
-<style>
-header{
-background-color: #5AFF47;
-color: #5A0092;
-text-align: center;
-max-width: 800px;
-margin: 0 auto;
-padding: 16px;
-}
-main{
-background-color: #5A0092;
-color: #5AFF47;
-max-width: 800px;
-margin: 0 auto;
-padding: 16px;
-}
-img{
-width: 80px;
-height: 80px;
-}
-</style>
-</head>
-<body>
-<header>
-<h1> Duda blog</h1>
-<p>Vou falar sobre tudo da minha vida por aqui!</p> </header>
-<main>
-<img src="Duda" alt="crie um logotipo circular de uma menina se olhando no espelho
-de uma penteadeira, ela precisa ter cabelos cor de mel alaranjado, olhos castanhos e
-franja, a imagem precisa ser estilo desenho"> <h2>Bem-Vindos </h2>
-<p>De: Maria Eduarda </p>
-<p>Oie, sejam muito bem vindos ao meu blog, por aqui vou falar de tudo, coisas
-sobre a escola, dicas para meninas e o que eu faço no meu dia a dia! Espero que
-gostem de me acompanhar. </p>
-</p>
 
-  </p> </main>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duda Blog</title>
+    <style>
+        header {
+            background-color: #f8c8dc; /* Rosa claro pastel */
+            color: #5a0092;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        main {
+            background-color: #ffe4e1; /* Rosa bem suave */
+            color: #4a0e4e;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        article {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .artigo-autor {
+            font-weight: bold;
+            color: #8b008b;
+            margin: 4px 0 12px 0;
+        }
+
+        button {
+            background-color: #f8c8dc;
+            border: 1px solid #d8a0bf;
+            border-radius: 16px;
+            padding: 6px 12px;
+            cursor: pointer;
+            margin-right: 8px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #f4b6d0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Duda blog</h1>
+        <p>Vou falar sobre tudo da minha vida por aqui!</p>
+    </header>
+    <main>
+        <article>
+            <img src="logo.png"
+                alt="Logotipo circular de uma menina se olhando no espelho de uma penteadeira, com cabelos cor de mel alaranjado, olhos castanhos e franja, em estilo desenho.">
+            <div>
+                <h2>Bem-Vindos</h2>
+                <p class="artigo-autor">De: Maria Eduarda</p>
+                <p>Oie, sejam muito bem vindos ao meu blog! Por aqui vou falar de tudo: coisas sobre a escola, dicas para meninas e o que eu faço no meu dia a dia! Espero que gostem de me acompanhar.</p>
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
+    </main>
 </body>
+
+<script>
+    const botoes = document.querySelectorAll("button");
+
+    botoes.forEach(function (botao) {
+        let curtiu = false;
+        botao.addEventListener("click", botaoClicado);
+        function botaoClicado() {
+            console.log("fui clicado");
+            let texto = botao.querySelector("span");
+            if (curtiu === false){
+                texto.textContent++;
+                curtiu = true;
+            } else {
+                texto.textContent--;
+                curtiu = false;
+            }
+        }
+    })
+</script>
+
 </html>
